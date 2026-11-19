@@ -1,0 +1,293 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PVV}{\Phi_{\mathrm{VV}}}
+\newcommand{\PBCG}{\Phi_{\mathrm{BCG}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb{N}}
+
+\title[The Valiant--Valiant and Blais--Canonne--Gur functionals]{A direct comparison of the Valiant--Valiant and Blais--Canonne--Gur functionals for identity testing}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem,\newline Givat Ram, Jerusalem, Israel}
+
+
+\begin{document}
+\begin{abstract}
+The sample complexity of testing identity to a fixed distribution $q$ has been bounded in two ways: by Valiant and Valiant through a truncated $\ell_{2/3}$ quasinorm $\PVV(q,\eps)$, and by Blais, Canonne and Gur through the inverse of the $\ell_1$--$\ell_2$ $K$-functional, $\PBCG(q,\eps)$. Canonne asked for a direct proof that the two quantities are related. We prove that $\PVV(q,\eps)\le\PBCG(q,\eps/2)$ for every probability vector $q$ and every $\eps\in(0,1]$, and that $\PBCG(q,\eps)\le C_c\max\{1,\PVV(q,c\eps)/\eps\}$ for every $c\in(0,2)$ and every $\eps\in(0,1/2)$, with $C_c$ depending only on $c$. The constant $1$, the factor $1/2$ and the threshold $c<2$ cannot be improved, and the factor $1/\eps$ cannot be replaced by $\eps^{-\alpha}$ with $\alpha<1$.
+\end{abstract}
+
+\subjclass[2020]{Primary 62G10; Secondary 46B70, 68Q32}
+\keywords{identity testing, sample complexity, K-functional, real interpolation, truncated quasinorm}
+
+\maketitle
+
+\section{Introduction}
+
+Let $q$ be a probability distribution on $\N=\{1,2,\dots\}$ and let $\eps\in(0,1]$. In the identity testing problem one receives independent samples from an unknown distribution $p$ on $\N$ and must decide whether $p=q$ or $p$ is at total variation distance at least $\eps$ from $q$. Two functionals of $q$ control the number of samples $n(q,\eps)$ that this requires. Below, $O(\cdot)$, $\Omega(\cdot)$ and $\lesssim$ hide absolute constants.
+
+Sort $q$ so that $q_1\ge q_2\ge\cdots$. Valiant and Valiant \cite{VV14} (journal version \cite{VV17}) delete one largest atom, remove the largest tail of mass at most $\eps$, and take the $\ell_{2/3}$ quasinorm of what remains. Write $\PVV(q,\eps)$ for the result, the Valiant--Valiant functional, defined precisely in Section~\ref{sec:defs}. In the normalisation of \cite[display~(1)]{Can24} they proved
+\begin{equation}\label{eq:vv}
+\Omega\Big(\max\Big\{\frac1\eps,\frac{\PVV(q,\eps)}{\eps^2}\Big\}\Big)\le n(q,\eps)\le O\Big(\max\Big\{\frac1\eps,\frac{\PVV(q,\eps/16)}{\eps^2}\Big\}\Big).
+\end{equation}
+Blais, Canonne and Gur \cite[Theorems 30 and 33]{BCG17} gave bounds of a different kind. For $t>0$ let
+\[
+\kappa_q(t)=\inf\bigl\{\|a'\|_1+t\|a''\|_2:\ a'+a''=q,\ a'\in\ell_1,\ a''\in\ell_2\bigr\}
+\]
+be the $K$-functional of the couple $(\ell_1,\ell_2)$ ($\kappa_a$ is defined in the same way for every $a\in\ell_1+\ell_2$), and call $\PBCG(q,\eps)=\kappa_q^{-1}(1-2\eps)$, for $\eps\in(0,1/2]$, the Blais--Canonne--Gur functional. In the normalisation of \cite[display~(3)]{Can24} they proved
+\begin{equation}\label{eq:bcg}
+\Omega\Big(\frac{\PBCG(q,\eps)}{\eps}\Big)\le n(q,\eps)\le O\Big(\max\Big\{\frac1\eps,\frac{\PBCG(q,\eps/18)}{\eps^2}\Big\}\Big).
+\end{equation}
+
+Neither pair of bounds is tight, and the two pairs are not comparable term by term (\cite[Section~6.3]{BCG17}, where both are computed for the uniform and the harmonic distributions; see \cite{Can24}). Chaining the lower bound in \eqref{eq:vv} with the upper bound in \eqref{eq:bcg}, and the lower bound in \eqref{eq:bcg} with the upper bound in \eqref{eq:vv}, gives
+\begin{equation}\label{eq:indirect}
+\PVV(q,\eps)\lesssim\max\{\eps,\PBCG(q,\eps/18)\},\qquad
+\PBCG(q,\eps)\lesssim\max\Big\{1,\frac{\PVV(q,\eps/16)}{\eps}\Big\},
+\end{equation}
+with unspecified constants. Canonne \cite[Open Question~2]{Can24} asked for a proof of a relation between $\PVV$ and $\PBCG$ that does not pass through a testing problem. He also points out a gap in the proof of the lower bound \cite[Proposition~2]{VV17} when $q$ is close to a point mass \cite[Section~4]{Can24}; the first relation in \eqref{eq:indirect} rests on that lower bound, while Theorem~\ref{thm:vv-bcg} below does not use it. They lose unspecified constants and shrink the radius by the factors $16$ and $18$, and the radius cannot be treated as a constant: by Proposition~\ref{prop:sharp}, $\PVV(q,\eps)$ is not bounded by any multiple of $\PBCG(q,\beta\eps)$ when $\beta>1/2$, and $\PBCG(q,\eps)$ is not bounded by any multiple of $\max\{1,\PVV(q,2\eps)/\eps\}$. So a relation with explicit constants has to control the radius as well as the multiplicative constant. What makes a direct comparison possible is that $\kappa_q$ is explicit along truncation levels. For $\lambda>0$ put $y_i=\min\{1,q_i/\lambda\}$; then
+\[
+1-\kappa_q\bigl(\|y\|_2\bigr)=\sum_iq_i\Bigl(1-\frac{q_i}{\lambda}\Bigr)_+,
+\]
+so $\PBCG(q,\eps/2)=\|y\|_2$ at the level $\lambda$ where the right side equals $\eps$. The tail removed by $\PVV(q,\eps)$ has mass at most $\eps$, which is the value of $1-\kappa_q(\|y\|_2)$ at this level; comparing the two quantities shows that the set $S$ of atoms kept by $\PVV(q,\eps)$ satisfies
+\[
+\sum_{i\in S}\max\{q_i,\lambda\}<1.
+\]
+H\"older's inequality with exponents $3/2$ and $3$, applied to $q_i=\max\{q_i,\lambda\}\,y_i$, turns this into $\PVV(q,\eps)\le\|y\|_2=\PBCG(q,\eps/2)$. Qin \cite{Qin26} gives a functional that characterises $n(q,\eps)$ at the original radius, which is Canonne's Open Question~1; Open Question~2, the direct relation between $\PVV$ and $\PBCG$, is a separate question.
+
+\begin{theorem}\label{thm:vv-bcg}
+For every probability vector $q$ on $\N$ and every $\eps\in(0,1]$,
+\[
+\PVV(q,\eps)\le\PBCG(q,\eps/2).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:bcg-vv}
+Let $c\in(0,2)$ and $d=2-c$. For every probability vector $q$ on $\N$ and every $\eps\in(0,1/2)$, with $\Phi=\PVV(q,c\eps)$,
+\[
+\PBCG(q,\eps)\le\max\Big\{\frac4d,\ \frac{16\Phi}{d^2},\ \Big(1+\frac{\Phi^2}{d^2\eps^2}+\frac{c\,\Phi^2}{d^3\eps^2}\Big)^{1/2}\Big\}
+\le C_c\max\Big\{1,\frac{\Phi}{\eps}\Big\},
+\]
+where $C_c=\max\{4/d,\ 16/d^2,\ (1+d^{-2}+c\,d^{-3})^{1/2}\}$.
+\end{theorem}
+
+Theorem~\ref{thm:vv-bcg} implies the first relation in \eqref{eq:indirect}, since $\PBCG(q,\cdot)$ is decreasing, and Theorem~\ref{thm:bcg-vv} with $c=1/16$ is the second. Proposition~\ref{prop:sharp} shows that the following cannot be improved: the constant $1$ and the factor $1/2$ in Theorem~\ref{thm:vv-bcg}, and the threshold $c<2$ in Theorem~\ref{thm:bcg-vv}; the factor $1/\eps$ there cannot be replaced by $\eps^{-\alpha}$ with $\alpha<1$. In particular $\PBCG$ cannot be bounded by a multiple of $\max\{1,\PVV\}$ at any radius.
+
+Nilsson and Peetre \cite{NP86} computed the $K$-functional of the couple $(L_1,L_2)$ of integrable and square-integrable functions exactly, and Cwikel and Keich \cite[Theorem~5.1]{CK01} proved that for couples $(L_1,X)$ of this type the optimal decomposition is obtained by truncating at a level. Lemma~\ref{lem:K} is the case of sequences, with the optimal decomposition indexed by the truncation level $\lambda$; the proofs below use it in this form.
+
+\section{Definitions and the \texorpdfstring{$K$}{K}-functional}\label{sec:defs}
+
+Throughout, $q=(q_1,q_2,\dots)$ is a probability vector on $\N$ with $q_1\ge q_2\ge\cdots$. For $U\subset\N$ write $q(U)=\sum_{i\in U}q_i$.
+
+\subsection*{The Valiant--Valiant functional}
+For $\eps\in(0,1]$ let
+\[
+j(\eps)=\min\Big\{j\ge0:\ \sum_{i>j+1}q_i\le\eps\Big\},
+\]
+and call $S=\{2,\dots,j(\eps)+1\}$ the kept set (empty when $j(\eps)=0$) and $R=\{i>j(\eps)+1\}$ the removed set. Then
+\[
+\PVV(q,\eps)=\Big(\sum_{i\in S}q_i^{2/3}\Big)^{3/2}.
+\]
+Since $\sum_iq_i<\infty$, the kept set is finite for $\eps>0$. A larger radius removes a longer tail, so $\PVV(q,\cdot)$ is nonincreasing.
+
+\subsection*{The Blais--Canonne--Gur functional}
+The function $\kappa_q$ is concave and nondecreasing on $(0,\infty)$, with $\kappa_q(t)\le\min\{1,t\|q\|_2\}$, and $\kappa_q(t)\to1$ as $t\to\infty$ (Lemma~\ref{lem:K} below exhibits values arbitrarily close to $1$). A concave nondecreasing function is strictly increasing on the set where it lies below its supremum. Hence for every $\eps\in(0,1/2)$ there is at most one $t$ with $\kappa_q(t)=1-2\eps$, and Lemma~\ref{lem:K} shows that one exists. This $t$ is $\PBCG(q,\eps)$. We set $\PBCG(q,1/2)=0$, the continuous extension. The function $\PBCG(q,\cdot)$ is decreasing on $(0,1/2]$.
+
+\begin{lemma}\label{lem:K}
+Let $x\in\ell_2$ be nonzero with $x\ge0$, and let $\lambda>0$. Put $y_i=\min\{1,x_i/\lambda\}$ and $t(\lambda)=\|y\|_2$. Then
+\[
+\kappa_x(t(\lambda))=\sum_ix_i\min\{1,x_i/\lambda\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For every decomposition $x=a'+a''$ with $a'\in\ell_1$ and $a''\in\ell_2$,
+\[
+\langle x,y\rangle=\langle a',y\rangle+\langle a'',y\rangle\le\|a'\|_1\|y\|_\infty+\|a''\|_2\|y\|_2\le\|a'\|_1+t(\lambda)\|a''\|_2,
+\]
+so $\kappa_x(t(\lambda))\ge\langle x,y\rangle$. For the reverse inequality take $a''=\min\{x,\lambda\}$ and $a'=(x-\lambda)_+$. Only finitely many $x_i$ exceed $\lambda$, so $a'\in\ell_1$. The cost of this decomposition is
+\[
+\sum_i(x_i-\lambda)_++\frac{\|\min\{x,\lambda\}\|_2^2}{\lambda}=\sum_ix_i\min\{1,x_i/\lambda\}. \qedhere
+\]
+\end{proof}
+
+For a probability vector $q$ define
+\[
+T(\lambda)=1-\kappa_q(t(\lambda))=\sum_iq_i\Big(1-\frac{q_i}{\lambda}\Big)_+.
+\]
+Each summand is continuous and nondecreasing in $\lambda$ and bounded by $q_i$, so by dominated convergence $T$ is continuous, with $T(\lambda)\to0$ as $\lambda\to0$ and $T(\lambda)\to1$ as $\lambda\to\infty$. Hence for every $\theta\in(0,1)$ there is $\lambda>0$ with $T(\lambda)=\theta$, and for every such $\lambda$
+\begin{equation}\label{eq:root}
+\PBCG(q,\theta/2)=t(\lambda),\qquad \sum_iq_iy_i=1-\theta,\qquad y_i=\min\{1,q_i/\lambda\}.
+\end{equation}
+We call an atom heavy if $q_i\ge\lambda$ and light if $q_i<\lambda$, and write $H$ and $L$ for the two index sets. Then
+\begin{equation}\label{eq:t2}
+t(\lambda)^2=|H|+\sum_{i\in L}\frac{q_i^2}{\lambda^2}.
+\end{equation}
+
+\section{Proof of Theorem~\ref{thm:vv-bcg}}
+
+At $\eps=1$ the kept set is empty, because $q_2+q_3+\cdots\le1$, so both sides vanish. Let $\eps\in(0,1)$, take $\lambda$ with $T(\lambda)=\eps$, and let $y$ and $t=t(\lambda)=\PBCG(q,\eps/2)$ be as in \eqref{eq:root}. If $S$ is empty there is nothing to prove, so let $S=\{2,\dots,k\}$ with $k\ge2$. Put
+\[
+F=\{1,\dots,k-1\},\qquad B=\{k,k+1,\dots\},\qquad s=q_k.
+\]
+Since $q(B)>\eps>0$ by Step~1 below and $q$ is nonincreasing, $s>0$.
+
+\emph{Step 1.} By the definition of $j(\eps)=k-1$ we have $\sum_{i>k}q_i\le\eps<q(B)$. Since $q(F)+q(B)=1$, this gives $q(F)<1-\eps=\sum_iq_iy_i$, and therefore
+\begin{equation}\label{eq:step1}
+\sum_{i\in F}q_i(1-y_i)<\sum_{i\in B}q_iy_i.
+\end{equation}
+
+\emph{Step 2.} On $F$ we have $q_i\ge s$. On $B$ we have $q_i\le s$ and $y_i\le q_i/\lambda\le s/\lambda$. Inserting these bounds into \eqref{eq:step1} gives $s\sum_{F}(1-y_i)<(s/\lambda)\,q(B)$, that is, $\lambda\sum_F(1-y_i)<q(B)$. Since $\lambda(1-y_i)=(\lambda-q_i)_+$,
+\[
+\sum_{i\in F}\max\{q_i,\lambda\}=q(F)+\lambda\sum_{i\in F}(1-y_i)<q(F)+q(B)=1.
+\]
+The set $S$ is obtained from $F$ by replacing the index $1$ with $k$, and $q_k\le q_1$. Hence
+\begin{equation}\label{eq:capped}
+A_S:=\sum_{i\in S}\max\{q_i,\lambda\}<1.
+\end{equation}
+
+\emph{Step 3.} For every $i$ we have $q_i=\max\{q_i,\lambda\}\,y_i$. H\"older's inequality with exponents $3/2$ and $3$ gives
+\[
+\sum_{i\in S}q_i^{2/3}=\sum_{i\in S}\max\{q_i,\lambda\}^{2/3}y_i^{2/3}\le A_S^{2/3}\Big(\sum_{i\in S}y_i^2\Big)^{1/3}.
+\]
+Raising to the power $3/2$ and using \eqref{eq:capped},
+\[
+\PVV(q,\eps)\le A_S\Big(\sum_{i\in S}y_i^2\Big)^{1/2}\le\|y\|_2=\PBCG(q,\eps/2). \qquad\qed
+\]
+
+\section{Proof of Theorem~\ref{thm:bcg-vv}}
+
+Let $\lambda$ satisfy $T(\lambda)=2\eps$, let $t=t(\lambda)=\PBCG(q,\eps)$, and let $S'$ and $R$ be the kept and removed sets for $\PVV(q,c\eps)$. Note that $c\eps<1$.
+
+\emph{Case $q_1\ge\lambda$.} First, $R\subset L$. Indeed, $R$ is a final segment of the ordering, and light atoms come after heavy ones, so if $R$ contained a heavy atom it would contain $L$. Then $T(\lambda)\le q(L)\le q(R)\le c\eps<2\eps=T(\lambda)$, which is impossible.
+
+Since $q_1$ is heavy, $L$ is the disjoint union of $R$ and $L\cap S'$. Put $M=q(L\cap S')$. Then
+\[
+M=q(L)-q(R)\ge T(\lambda)-c\eps=d\eps>0.
+\]
+In particular $S'\ne\emptyset$ and $\Phi>0$. For $0\le u<\lambda$ we have $u^{2/3}\ge u\lambda^{-1/3}$, so $\Phi^{2/3}\ge\sum_{L\cap S'}q_i^{2/3}\ge M\lambda^{-1/3}$, that is,
+\begin{equation}\label{eq:lam}
+\lambda\ge M^3/\Phi^2.
+\end{equation}
+Now split $t^2=\sum_i\min\{1,q_i/\lambda\}^2$ over $\{1\}$, $S'$ and $R$. The index $1$ contributes $1$. On $S'$ we use $\min\{1,u\}^2\le u^{2/3}$ for $u\ge0$. On $R\subset L$ we use $(q_i/\lambda)^2\le q_i/\lambda$ and $q(R)\le c\eps$. Together with \eqref{eq:lam} and $M\ge d\eps$,
+\[
+t^2\le1+\lambda^{-2/3}\Phi^{2/3}+\frac{c\eps}{\lambda}\le1+\frac{\Phi^2}{M^2}+\frac{c\eps\,\Phi^2}{M^3}\le1+\frac{\Phi^2}{d^2\eps^2}+\frac{c\,\Phi^2}{d^3\eps^2}.
+\]
+
+\emph{Case $q_1<\lambda$.} Every atom is light, so by Lemma~\ref{lem:K} and \eqref{eq:t2}, $\|q\|_2^2/\lambda=1-2\eps$ and $t=\|q\|_2/\lambda$. Hence $t=(1-2\eps)/\|q\|_2\le1/\|q\|_2$. Put $\eta=d/4$. If $q_1\ge\eta$, then $\|q\|_2\ge q_1$ gives $t\le4/d$. Otherwise
+\[
+q(S')=1-q_1-q(R)\ge1-\eta-c\eps>1-\eta-\frac c2=\eta.
+\]
+H\"older's inequality with exponents $4/3$ and $4$ gives, for $u\ge0$,
+\[
+\sum_iu_i=\sum_iu_i^{1/2}u_i^{1/2}\le\Big(\sum_iu_i^{2/3}\Big)^{3/4}\Big(\sum_iu_i^2\Big)^{1/4}.
+\]
+Applied to $u=(q_i)_{i\in S'}$ this yields $\eta\le\Phi^{1/2}\|q\|_2^{1/2}$, so $\|q\|_2\ge\eta^2/\Phi$ and $t\le\Phi/\eta^2=16\Phi/d^2$.
+
+The two cases give the first inequality. For the second, $16\Phi/d^2\le(16/d^2)(\Phi/\eps)$ because $\eps<1$, and the square root is at most $(1+d^{-2}+c\,d^{-3})^{1/2}\max\{1,\Phi/\eps\}$. \qed
+
+\section{Sharpness}
+
+All examples except the first use the two-level vectors
+\[
+q^{(N)}=\bigl(1-r,\ \underbrace{r/N,\dots,r/N}_{N}\bigr),\qquad 0<r<1/2,
+\]
+for which $q_1=1-r$ is the unique largest atom.
+
+\begin{proposition}\label{prop:sharp}
+\begin{enumerate}
+\item[(a)] For the uniform distribution $U_m$ on $m$ points,
+\[
+\frac{\PVV(U_m,1/(2m))}{\PBCG(U_m,1/(4m))}=\frac{(1-1/m)^{3/2}}{1-1/(2m)}\to1\qquad(m\to\infty).
+\]
+Hence the constant $1$ in Theorem~\ref{thm:vv-bcg} cannot be lowered.
+\item[(b)] For every $\beta>1/2$ and every $C>0$ there are $q$ and $\eps\in(0,1]$ with $\beta\eps\le1/2$ and $\PVV(q,\eps)>C\,\PBCG(q,\beta\eps)$.
+\item[(c)] No bound $\PBCG(q,\eps)\le C\max\{1,\PVV(q,2\eps)/\eps\}$ holds, and hence, since $\PVV(q,\cdot)$ is nonincreasing, none holds with $2\eps$ replaced by $c\eps$ for any $c\ge2$ with $c\eps\le1$.
+\item[(d)] For every $c\in(0,2)$ and every $\alpha<1$, no bound $\PBCG(q,\eps)\le C\max\{1,\PVV(q,c\eps)\,\eps^{-\alpha}\}$ holds. Thus the factor $1/\eps$ in Theorem~\ref{thm:bcg-vv} cannot be replaced by $\eps^{-\alpha}$ with $\alpha<1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\eps=1/(2m)$. After the largest atom is deleted, every remaining atom has mass $1/m>\eps$, so nothing is removed and $\PVV(U_m,\eps)=((m-1)m^{-2/3})^{3/2}=(m-1)^{3/2}/m$. For $\lambda>1/m$ all atoms are light and $T(\lambda)=1-1/(m\lambda)$, so $T(\lambda)=\eps$ at $\lambda=1/(m(1-\eps))$. By \eqref{eq:t2}, $\PBCG(U_m,\eps/2)=\|U_m\|_2/\lambda=\sqrt m\,(1-\eps)$.
+
+(b) Suppose first that $\beta<1$. Fix $\rho\in(1/\beta,2)$ and $\eps>0$ with $r=\rho\beta\eps<1/2$, and take $q=q^{(N)}$. The small atoms have total mass $r>\eps$, and the removed tail consists of $\lfloor N/(\rho\beta)\rfloor$ of them, so $k_N=N-\lfloor N/(\rho\beta)\rfloor$ small atoms are kept and
+\[
+\PVV(q,\eps)=\frac rN\,k_N^{3/2}\sim r\Big(1-\frac1{\rho\beta}\Big)^{3/2}\sqrt N\to\infty.
+\]
+On the other side, for $\lambda\le q_1$ only the small atoms contribute to $T$, so $T(\lambda)\le r<2\beta\eps$. The root of $T(\lambda)=2\beta\eps$ therefore has $\lambda>q_1$, all atoms are light, and $\PBCG(q,\beta\eps)=(1-2\beta\eps)/\|q\|_2\le1/(1-r)<2$ for every $N$. If $\beta\ge1$, choose $\beta_0\in(1/2,1)$ and then $\eps$ so small that $\beta\eps\le1/2$ and the construction above applies to $\beta_0$. Since $\PBCG(q,\cdot)$ is decreasing, $\PBCG(q,\beta\eps)\le\PBCG(q,\beta_0\eps)$, and the conclusion follows.
+
+(c) Fix $\delta>0$ and $\eps>0$ with $r=(2+\delta)\eps<1/2$, write $\rho=2+\delta$, and take $q=q^{(N)}$. If $r/N<\lambda<q_1$, then $T(\lambda)=r-r^2/(N\lambda)$, which equals $2\eps$ at $\lambda=(r/N)/(1-2/\rho)$; this $\lambda$ lies below $q_1$ once $N$ is large. Then \eqref{eq:t2} gives $\PBCG(q,\eps)^2=1+N(1-2/\rho)^2$. At radius $2\eps$ the removed tail consists of $\lfloor2N/\rho\rfloor$ small atoms, so with $k_N=N-\lfloor 2N/\rho\rfloor$,
+\[
+\frac{\PVV(q,2\eps)}{\eps}=\frac{\rho\,k_N^{3/2}}{N}\sim\rho\Big(1-\frac2\rho\Big)^{3/2}\sqrt N\to\infty.
+\]
+Hence, as $N\to\infty$,
+\[
+\frac{\PBCG(q,\eps)}{\max\{1,\PVV(q,2\eps)/\eps\}}\to\frac{1}{\rho(1-2/\rho)^{1/2}}=\frac1{\sqrt{\delta(2+\delta)}},
+\]
+which is unbounded as $\delta\to0$.
+
+(d) Fix $c\in(0,2)$ and $\rho>2$, let $\eps>0$ satisfy $\rho\eps<1/2$, and take $q=q^{(N)}$ with $r=\rho\eps$. As in (c), $\PBCG(q,\eps)\sim(1-2/\rho)\sqrt N$, while at radius $c\eps$ the number of kept small atoms is $N-\lfloor cN/\rho\rfloor$ and $\PVV(q,c\eps)\sim\rho\eps(1-c/\rho)^{3/2}\sqrt N$. Therefore
+\[
+\frac{\PBCG(q,\eps)}{\PVV(q,c\eps)}\to\frac{1-2/\rho}{\rho\,(1-c/\rho)^{3/2}}\cdot\frac1\eps\qquad(N\to\infty).
+\]
+Let $\alpha<1$. For each $\eps$, choose $N$ so large that $\PVV(q,c\eps)\,\eps^{-\alpha}\ge1$ and the ratio exceeds half of its limit. Then $\PBCG(q,\eps)/\max\{1,\PVV(q,c\eps)\,\eps^{-\alpha}\}$ is at least a positive constant, depending only on $c$ and $\rho$, times $\eps^{\alpha-1}$. Letting $\eps\to0$ shows that no bound of the form $C\max\{1,\PVV(q,c\eps)\,\eps^{-\alpha}\}$ can hold.
+\end{proof}
+
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711) and by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning. It was also supported by Heights Labs, by Convex Nexus Capital and by the Israel Science Foundation (ISF grants 2258/19 and 4101/25).
+
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. The method is described in~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a broader research project on proving open problems with AI systems. The results, proofs and text were produced with generative AI systems. Anthropic's Claude (Opus~5.5) drafted the statements, the proofs of Lemma~\ref{lem:K}, Theorem~\ref{thm:bcg-vv} and Proposition~\ref{prop:sharp}, and the text. OpenAI's Codex, running the model GPT-6.1, found the bound \eqref{eq:capped}, which gives the constant $1$ in Theorem~\ref{thm:vv-bcg}, and audited the proofs. The identity-testing bounds \eqref{eq:vv} and \eqref{eq:bcg} are due to Valiant and Valiant \cite{VV17} and to Blais, Canonne and Gur \cite{BCG17}. The question is Canonne's \cite{Can24}. The exact $K$-functional of Lemma~\ref{lem:K} is due to Nilsson and Peetre \cite{NP86} and to Cwikel and Keich \cite{CK01}. These results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\section*{Data and code availability}
+
+No data were generated or analysed in this work.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCG17}
+E.~Blais, C.~L.~Canonne and T.~Gur, Distribution testing lower bounds via reductions from communication complexity, in \emph{32nd Computational Complexity Conference (CCC 2017)}, LIPIcs~79, Schloss Dagstuhl--Leibniz-Zentrum f\"ur Informatik, 2017, 28:1--28:40. \url{https://doi.org/10.4230/LIPIcs.CCC.2017.28}
+
+\bibitem{Can24}
+C.~L.~Canonne, Open problem: tight characterization of instance-optimal identity testing, in \emph{Proceedings of the Thirty Seventh Conference on Learning Theory}, PMLR~247, 2024, 5312--5316. \url{https://proceedings.mlr.press/v247/canonne24a.html}
+
+
+\bibitem{CK01}
+M.~Cwikel and U.~Keich, Optimal decompositions for the $K$-functional for a couple of Banach lattices, \emph{Ark. Mat.} \textbf{39} (2001), 27--64. \url{https://doi.org/10.1007/BF02388790}
+
+\bibitem{Qin26}
+X.~Qin, Instance-optimal identity testing at the original total-variation radius: resolving Canonne's 2024 Open Question~1, Version~1, 23 October 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.23584756}
+
+\bibitem{NP86}
+P.~Nilsson and J.~Peetre, On the $K$ functional between $L^1$ and $L^2$ and some other $K$ functionals, \emph{J. Approx. Theory} \textbf{48} (1986), 322--327. \url{https://doi.org/10.1016/0021-9045(86)90054-7}
+
+\bibitem{VV14}
+G.~Valiant and P.~Valiant, An automatic inequality prover and instance optimal identity testing, in \emph{55th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2014)}, IEEE, 2014, 51--60. \url{https://doi.org/10.1109/FOCS.2014.14}
+
+\bibitem{VV17}
+G.~Valiant and P.~Valiant, An automatic inequality prover and instance optimal identity testing, \emph{SIAM J. Comput.} \textbf{46} (2017), 429--455. \url{https://doi.org/10.1137/151002526}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\end{document}
