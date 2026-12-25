@@ -1,5 +1,7 @@
 # A direct comparison of the Valiant–Valiant and Blais–Canonne–Gur functionals for identity testing
 
+Zenodo: [doi:10.5281/zenodo.24364639](https://doi.org/10.5281/zenodo.24364639) (all versions).
+
 Yitzchak Shmalo
 
 The sample complexity of identity testing to a fixed distribution q is controlled, up to constants, by two functionals:
