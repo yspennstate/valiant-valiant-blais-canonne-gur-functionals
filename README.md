@@ -10,6 +10,6 @@ K-functional of the couple (l1, l2) at the point q (Blais, Canonne and Gur). The
 explicit constants and without passing through a testing problem, answering a question of Canonne (COLT 2024, Open
 Question 2), and shows that the radius factors in the comparison cannot be improved past a factor 2.
 
-- `main.tex`, `main.pdf`: the paper.
+- `main.tex`, [`main.pdf`](main.pdf): the paper.
 
 No data or code were used.
